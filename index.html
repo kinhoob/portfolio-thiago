@@ -575,6 +575,18 @@ header::after { background: var(--yellow)!important }
   @keyframes intro-title { from { clip-path: inset(100% 0 0 0); transform: translateY(26px) } to { clip-path: inset(0); transform: translateY(0) } }
   @keyframes intro-portrait { from { opacity: 0; scale: .9; rotate: -3deg } to { opacity: 1; scale: 1; rotate: 0deg } }
 }
+
+/* ===== Acentos amarelos apagados (so detalhes, nenhum conteudo alterado) ===== */
+h1 span { width: fit-content }
+[data-theme="light"] h1 span { background: linear-gradient(transparent 66%, #e6ce82 66% 92%, transparent 92%) }
+.section-head h2::after,.category-bar h2::after { content: ""; display: block; width: .8em; height: .08em; margin-top: .14em; background: var(--yellow) }
+.creator-count { box-shadow: inset 0 -.4em 0 rgba(217,188,99,.3) }
+[data-theme="light"] nav a:hover,[data-theme="light"] .links a:hover { color: var(--ink); box-shadow: inset 0 -3px 0 var(--yellow) }
+.film-card:hover,.film-card:focus-visible,.creator-card:hover,.company-card[href]:hover { box-shadow: 10px 10px 0 var(--yellow) }
+.creator-card:hover .creator-avatar { border-color: var(--yellow) }
+.company-project { border-color: var(--yellow) }
+.media span { border-left: 4px solid var(--yellow) }
+input:focus,select:focus,textarea:focus { outline-color: var(--yellow) }
 </style>
 <script>
 try {
