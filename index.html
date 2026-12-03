@@ -319,13 +319,57 @@ header::after { background: var(--yellow)!important }
 #briefing .briefing-email { background: var(--panel); color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--accent) }
 #briefing .briefing-email:hover { background: var(--ink); color: var(--inkdark) }
 @media (max-width: 520px) { .briefing-actions { grid-template-columns: minmax(0,1fr) } }
+/* Navegação e tema */
+.bar { column-gap: clamp(10px,2vw,24px) }
+.bar nav { gap: 12px }
+.bar nav .button,.bar .theme-toggle { min-height: 38px; padding: 7px 10px; font-size: .7rem; white-space: nowrap }
+.bar .theme-toggle { display: inline-flex; margin-inline-start: auto }
+.bar > .button:not(.theme-toggle) { padding-inline: 14px }
+@media (min-width: 851px) { .bar nav { margin-inline: auto } .bar .theme-toggle { margin-inline-start: 0 } }
+@media (max-width: 720px) {
+  .bar { display: grid; grid-template-columns: minmax(0,1fr) auto; padding-block: 9px 12px; row-gap: 11px }
+  .bar nav { grid-row: 2; grid-column: 1 / -1; gap: 9px }
+  .bar .theme-toggle { grid-row: 1; grid-column: 2 }
+}
+@media (max-width: 350px) {
+  .bar nav .button,.bar .theme-toggle { padding-inline: 6px; font-size: .64rem }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #f7f3e8;
+  --panel: #fffdf5;
+  --ink: #152044;
+  --muted: #505d77;
+  --accent: #2453cd;
+  --line: #8c9ab9;
+  --blue-light: #214ab3;
+  --surface2: #e9efff;
+}
+[data-theme="light"] header { background: #f7f3e8f5 }
+[data-theme="light"] .work { background: linear-gradient(180deg,#e5ecff,var(--paper) 26rem) }
+[data-theme="light"] h1 span,[data-theme="light"] .creator-count { color: var(--accent) }
+[data-theme="light"] .creator-handle { color: var(--muted) }
+[data-theme="light"] .contact { background: #e6ce82 }
+[data-theme="light"] .briefing-header h3 { color: var(--accent) }
+[data-theme="light"] #briefing :is(input,select,textarea) { background: #fff; color: var(--ink); border-color: #66779d }
+[data-theme="light"] #briefing :is(input,textarea)::placeholder,
+[data-theme="light"] #briefing .briefing-header p,
+[data-theme="light"] #briefing .briefing-note { color: var(--muted) }
+[data-theme="light"] #briefing :is(input,select,textarea):focus-visible,
+[data-theme="light"] #briefing .button:focus-visible { outline-color: var(--accent) }
 </style>
+<script>
+try {
+  if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light';
+} catch {}
+</script>
 </head>
 <body>
 <header id="topo">
   <div class="wrap bar">
     <a class="brand" href="#topo"><span class="mark" aria-hidden="true">TA</span>Thiago Alves</a>
-    <nav aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#perfis">Criadores</a><a href="#empresas">Empresas</a></nav>
+    <nav aria-label="Navegação principal"><a class="button" href="#projetos">Projetos</a><a class="button" href="#perfis">Criadores</a><a class="button" href="#empresas">Empresas</a></nav>
+    <button type="button" class="button theme-toggle">Modo claro</button>
     <a class="button" href="#contato">Contato</a>
   </div>
 </header>
@@ -441,6 +485,23 @@ header::after { background: var(--yellow)!important }
   <div class="dialog-body"></div>
 </dialog>
 <script>
+
+const themeToggle = document.querySelector('.theme-toggle');
+const themeRoot = document.documentElement;
+
+function syncThemeToggle() {
+  const isLight = themeRoot.dataset.theme === 'light';
+  themeToggle.textContent = isLight ? 'Modo escuro' : 'Modo claro';
+}
+
+themeToggle.addEventListener('click', () => {
+  const next = themeRoot.dataset.theme === 'light' ? 'dark' : 'light';
+  themeRoot.dataset.theme = next;
+  syncThemeToggle();
+  try { localStorage.setItem('portfolio-theme', next); } catch {}
+});
+syncThemeToggle();
+
 
 const dialog = document.querySelector('dialog');
 const title = dialog.querySelector('h3');
