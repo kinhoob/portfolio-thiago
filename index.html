@@ -399,6 +399,14 @@ header::after { background: var(--yellow)!important }
     }
   }
 }
+.site-footer { padding-block: 14px; border-top: 1px solid var(--line); font-size: .875rem }
+.site-footer .wrap { align-items: center }
+.footer-credits { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px }
+.footer-credits a { text-decoration-color: var(--line); text-underline-offset: 3px }
+.footer-credits a:hover { color: var(--ink); text-decoration-color: currentColor }
+.back-to-top { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); color: var(--ink); transition: background .2s,color .2s,border-color .2s }
+.back-to-top:hover { background: var(--accent); border-color: var(--accent); color: #fff }
+.back-to-top svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
 </style>
 <script>
 try {
@@ -406,7 +414,7 @@ try {
 } catch {}
 </script>
 </head>
-<body>
+<body id="inicio">
 <header id="topo">
   <div class="wrap bar">
     <a class="brand" href="#topo"><span class="mark" aria-hidden="true">TA</span>Thiago Alves</a>
@@ -534,7 +542,19 @@ try {
     </div>
   </section>
 </main>
-<footer><div class="wrap"><span>Thiago Alves · Edição &amp; Design</span><a href="https://kinhoob.github.io/portfolio/">dev by kinhoob.</a><a href="#topo">Voltar ao topo</a></div></footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-credits">
+      <span>Thiago Alves</span>
+      <a href="https://kinhoob.github.io/portfolio/">dev by kinhoob.</a>
+    </div>
+    <a class="back-to-top" href="#inicio" aria-label="Voltar ao topo" title="Voltar ao topo">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 19V5m-6 6 6-6 6 6"/>
+      </svg>
+    </a>
+  </div>
+</footer>
 <dialog aria-labelledby="project-title">
   <div class="dialog-top"><h3 id="project-title"></h3><form method="dialog"><button class="button">Fechar</button></form></div>
   <div class="dialog-body"></div>
