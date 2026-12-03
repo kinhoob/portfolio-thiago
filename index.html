@@ -357,6 +357,48 @@ header::after { background: var(--yellow)!important }
 [data-theme="light"] #briefing .briefing-note { color: var(--muted) }
 [data-theme="light"] #briefing :is(input,select,textarea):focus-visible,
 [data-theme="light"] #briefing .button:focus-visible { outline-color: var(--accent) }
+.bar .theme-toggle { width: 44px; min-width: 44px; height: 44px; padding: 4px; color: var(--ink) }
+.theme-icon { width: 27px; height: 27px; display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+.bulb-lit,[data-theme="light"] .bulb-broken { display: none }
+[data-theme="light"] .bulb-lit { display: inline }
+.bulb-glass { fill: var(--yellow) }
+.bulb-rays { stroke: var(--accent) }
+.bulb-chip { fill: var(--yellow) }
+
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes bulb-on { from { opacity: .1; transform: scale(.78) } to { opacity: 1; transform: scale(1) } }
+  @keyframes bulb-break { from { opacity: 0; transform: translate(-5px,3px) scale(.55) } to { opacity: 1; transform: translate(0) scale(1) } }
+  @keyframes enter-detail { from { opacity: 0; transform: translateY(24px) } to { opacity: 1; transform: translateY(0) } }
+  @keyframes enter-rail { from { opacity: .35; transform: translateX(22px) } to { opacity: 1; transform: translateX(0) } }
+  .theme-toggle.has-toggled .bulb-lit { transform-origin: center; animation: bulb-on .38s var(--ease) both }
+  .theme-toggle.has-toggled .bulb-chip { transform-origin: center; animation: bulb-break .43s var(--ease) both }
+  .reveal.entered > :is(.category-bar,.section-head),
+  #perfis.entered .category-bar,
+  #empresas.entered .section-head,
+  #contato.entered .contact-intro { animation: enter-detail .7s var(--ease) both }
+  .reveal.entered > :is(.rail,.film-card),
+  #perfis.entered .rail,
+  #contato.entered #briefing { animation: enter-rail .8s .11s var(--ease) both }
+  #empresas.entered .company-card { animation: enter-detail .65s var(--ease) backwards }
+  #empresas.entered .company-card:nth-child(4n+2) { animation-delay: .06s }
+  #empresas.entered .company-card:nth-child(4n+3) { animation-delay: .12s }
+  #empresas.entered .company-card:nth-child(4n) { animation-delay: .18s }
+  @supports (animation-timeline: view()) {
+    @keyframes title-marker { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+    :is(.section-head,.category-bar) :is(h2,h3)::after {
+      content: "";
+      display: block;
+      width: min(2.2em,100%);
+      height: 4px;
+      margin-block-start: .2em;
+      background: var(--accent);
+      transform-origin: left;
+      animation: title-marker linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
 </style>
 <script>
 try {
@@ -369,7 +411,20 @@ try {
   <div class="wrap bar">
     <a class="brand" href="#topo"><span class="mark" aria-hidden="true">TA</span>Thiago Alves</a>
     <nav aria-label="Navegação principal"><a class="button" href="#projetos">Projetos</a><a class="button" href="#perfis">Criadores</a><a class="button" href="#empresas">Empresas</a></nav>
-    <button type="button" class="button theme-toggle">Modo claro</button>
+    <button type="button" class="button theme-toggle" aria-label="Ativar modo claro" title="Ativar modo claro">
+      <svg viewBox="0 0 32 32" class="theme-icon" aria-hidden="true" focusable="false">
+        <g class="bulb-lit">
+          <path class="bulb-glass" d="M11 21c0-3-4-4.6-4-9a9 9 0 0 1 18 0c0 4.4-4 6-4 9z"/>
+          <path d="M12 25h8m-6 4h4"/>
+          <path class="bulb-rays" d="M16 0v2M2 7l2 1m24 0 2-1M1 15h3m24 0h3"/>
+          <path d="m12 13 4 4 4-4m-4 4v4"/>
+        </g>
+        <g class="bulb-broken">
+          <path d="M12 25h8m-6 4h4M11 21c0-3-4-4.6-4-9a9 9 0 0 1 10-9l-2 6 4 1-4 6 4 2-1 3z"/>
+          <path class="bulb-chip" d="m24 4 2 3-3 1zm3 7 4 1-3 3zm-2 7 3 2-4 1z"/>
+        </g>
+      </svg>
+    </button>
     <a class="button" href="#contato">Contato</a>
   </div>
 </header>
@@ -491,11 +546,14 @@ const themeRoot = document.documentElement;
 
 function syncThemeToggle() {
   const isLight = themeRoot.dataset.theme === 'light';
-  themeToggle.textContent = isLight ? 'Modo escuro' : 'Modo claro';
+  const nextTheme = isLight ? 'Ativar modo escuro' : 'Ativar modo claro';
+  themeToggle.setAttribute('aria-label', nextTheme);
+  themeToggle.title = nextTheme;
 }
 
 themeToggle.addEventListener('click', () => {
   const next = themeRoot.dataset.theme === 'light' ? 'dark' : 'light';
+  themeToggle.classList.add('has-toggled');
   themeRoot.dataset.theme = next;
   syncThemeToggle();
   try { localStorage.setItem('portfolio-theme', next); } catch {}
@@ -546,6 +604,7 @@ if ('IntersectionObserver' in window && !motion.matches) {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.remove('pending');
+      entry.target.classList.add('entered');
       observer.unobserve(entry.target);
     }
   });
