@@ -419,14 +419,111 @@ header::after { background: var(--yellow)!important }
 @media (prefers-reduced-motion:no-preference) {
   .back-to-top:not([hidden]) { animation: arrive .28s var(--ease) both }
 }
+/* Abertura com claquete */
+.site-intro { display: none }
+@media (prefers-reduced-motion:no-preference) {
+  .play-intro .site-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: var(--paper);
+    background-image: repeating-linear-gradient(0deg, #2f6bff0a 0 1px, transparent 1px 4px);
+    pointer-events: none;
+    animation: intro-exit .34s .88s var(--ease) forwards;
+  }
+  .intro-lockup { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: clamp(20px,5vw,46px); text-align: center }
+  .intro-name {
+    color: var(--ink);
+    font: 400 clamp(2rem,7vw,6.2rem)/1.02 "Bowlby One",Archivo,sans-serif;
+    text-transform: uppercase;
+    animation: intro-name .46s .37s var(--ease) both;
+  }
+  .intro-name strong { color: var(--yellow); font-weight: inherit }
+  [data-theme="light"] .intro-name strong { color: var(--accent) }
+  .intro-clapper {
+    --slate-edge: var(--ink);
+    position: relative;
+    display: block;
+    inline-size: clamp(85px,13vw,145px);
+    flex: none;
+    padding-block-start: 20px;
+    color: var(--yellow);
+    animation: intro-clapper .82s var(--ease) both;
+  }
+  .intro-hinge {
+    display: block;
+    position: absolute;
+    top: 2px;
+    left: 0;
+    right: 0;
+    height: 22px;
+    border: 3px solid var(--slate-edge);
+    background: repeating-linear-gradient(135deg,var(--yellow) 0 11px,var(--inkdark) 11px 22px);
+    transform-origin: 5px calc(100% - 3px);
+    animation: intro-take .64s both;
+  }
+  .intro-slate {
+    display: grid;
+    gap: 9px;
+    align-content: center;
+    min-height: clamp(55px,9vw,90px);
+    padding: 13px;
+    border: 3px solid var(--slate-edge);
+    background: var(--panel);
+    box-shadow: 7px 7px 0 var(--accent);
+  }
+  .intro-slate span { height: 2px; background: currentColor }
+  .intro-slate span:last-child { width: 55% }
+  [data-theme="light"] .intro-slate { color: var(--accent) }
+  @keyframes intro-take {
+    0%,26% { transform: rotate(-27deg) }
+    65% { transform: rotate(0deg); animation-timing-function: ease-out }
+    78% { transform: rotate(-5deg) }
+    100% { transform: rotate(0deg) }
+  }
+  @keyframes intro-clapper {
+    0% { opacity: 0; transform: translateY(14px) scale(.92) }
+    34%,47% { opacity: 1; transform: translateY(0) scale(1) }
+    53% { transform: translateY(3px) scale(.98) }
+    73%,100% { opacity: 1; transform: translateY(0) scale(1) }
+  }
+  @keyframes intro-name {
+    0% { opacity: 0; transform: translateY(12px) scale(.98) }
+    26% { opacity: 1; transform: translateY(1px) scale(1.025) }
+    100% { opacity: 1; transform: translateY(0) scale(1) }
+  }
+  @keyframes intro-exit {
+    from { opacity: 1; visibility: visible }
+    to { opacity: 0; visibility: hidden }
+  }
+}
 </style>
 <script>
 try {
   if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light';
 } catch {}
+try {
+  const allowIntro = !matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash;
+  if (allowIntro && !sessionStorage.getItem('portfolio-intro-seen')) {
+    sessionStorage.setItem('portfolio-intro-seen', '1');
+    document.documentElement.classList.add('play-intro');
+  }
+} catch {}
 </script>
 </head>
 <body id="inicio" tabindex="-1">
+<div class="site-intro" aria-hidden="true" inert>
+  <div class="intro-lockup">
+    <span class="intro-clapper">
+      <span class="intro-hinge"></span>
+      <span class="intro-slate"><span></span><span></span></span>
+    </span>
+    <span class="intro-name">Thiago <strong>Alves.</strong></span>
+  </div>
+</div>
 <header id="topo">
   <div class="wrap bar">
     <a class="brand" href="#topo">Thiago Alves</a>
