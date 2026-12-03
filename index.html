@@ -256,6 +256,69 @@ dialog { border-radius: 0; border: 3px solid var(--ink); box-shadow: 12px 12px 0
 dialog::backdrop { background: #060b18db }
 /* barra de progresso do scroll em amarelo */
 header::after { background: var(--yellow)!important }
+/* Formulário de contato */
+.contact-grid { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: start }
+.contact-intro p { max-width: 34ch }
+.contact .links { gap: 9px }
+.contact .links a { border: 2px solid var(--inkdark); padding: 7px 11px; font-size: .9rem }
+.contact .links a:hover { background: var(--inkdark); color: var(--ink); text-decoration: none }
+#briefing {
+  display: grid;
+  gap: 23px;
+  min-width: 0;
+  padding: clamp(19px,3.4vw,42px);
+  background: var(--panel);
+  color: var(--ink);
+  border: 3px solid var(--inkdark);
+  box-shadow: 8px 8px 0 var(--inkdark);
+}
+.briefing-header { display: grid; gap: 8px; padding-bottom: 17px; border-bottom: 1px solid #5775ae }
+.briefing-header h3 {
+  color: var(--yellow);
+  font: 400 clamp(1.3rem,3vw,2rem)/1.1 "Bowlby One",Archivo,sans-serif;
+  text-transform: uppercase;
+}
+#briefing .briefing-header p,#briefing .briefing-note { margin: 0; color: #dee6fa }
+.briefing-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
+.briefing-field { display: grid; gap: 6px; align-content: start; min-width: 0 }
+.briefing-field-wide { grid-column: 1 / -1 }
+#briefing :is(input,select,textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 12px;
+  background: #0b152b;
+  color: var(--ink);
+  border: 2px solid #647ba9;
+  outline: none;
+}
+#briefing :is(input,textarea)::placeholder { color: #b2bdd5; opacity: 1 }
+#briefing :is(input,select,textarea):focus-visible { border-color: var(--yellow); outline: 2px solid var(--yellow); outline-offset: 2px }
+#briefing textarea { min-height: 132px }
+.briefing-footer { display: grid; gap: 12px }
+#briefing .button {
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 14px;
+  text-align: center;
+  background: var(--yellow);
+  color: var(--inkdark);
+  border-color: var(--inkdark);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+#briefing .button:hover { background: var(--ink); color: var(--inkdark) }
+#briefing .button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 5px }
+.briefing-note { font-size: .875rem; line-height: 1.4 }
+@media (max-width: 760px) {
+  .contact-grid { grid-template-columns: minmax(0,1fr) }
+}
+@media (max-width: 450px) {
+  .briefing-fields { grid-template-columns: minmax(0,1fr) }
+  #briefing { box-shadow: 5px 5px 0 var(--inkdark) }
+}
+.briefing-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px }
+#briefing .briefing-email { background: var(--panel); color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--accent) }
+#briefing .briefing-email:hover { background: var(--ink); color: var(--inkdark) }
+@media (max-width: 520px) { .briefing-actions { grid-template-columns: minmax(0,1fr) } }
 </style>
 </head>
 <body>
@@ -334,12 +397,40 @@ header::after { background: var(--yellow)!important }
 <article class="company-card"><span class="company-logo"><img src="assets/img/logo-grupo-ser.png" alt="" loading="lazy" width="88" height="88"></span><strong>Grupo Ser Educacional</strong><button class="company-project" type="button" disabled>Ver projeto</button><small class="company-status">Link do projeto indisponível</small><a class="company-profile" href="https://ri.sereducacional.com/" target="_blank" rel="noopener" aria-label="Ver perfil de Grupo Ser Educacional">Ver perfil</a></article></div></div></section>
   <section class="contact reveal" id="contato">
     <div class="wrap contact-grid">
-      <div><h2>Vamos editar?</h2><p>Me conte o que você está produzindo. Se já tiver referências ou um prazo em mente, inclua no briefing.</p><div class="links"><a href="https://wa.me/5581987398373">WhatsApp</a><a href="mailto:editarthiago@gmail.com">E-mail</a><a href="https://www.instagram.com/thiagoalveszx">Instagram</a></div></div>
-      <form id="briefing" action="https://wa.me/5581987398373" method="get">
-        <label>Seu nome<input name="nome" autocomplete="name" required></label>
-        <label>Tipo de projeto<select name="tipo" required><option value="">Selecione um serviço</option><option>YouTube</option><option>Reels ou TikTok</option><option>Anúncio</option><option>Thumbnail ou banner</option><option>Outro</option></select></label>
-        <label>Sobre o projeto<textarea name="text" required></textarea></label>
-        <button class="button" type="submit">Abrir briefing no WhatsApp</button>
+      <div class="contact-intro"><h2>Vamos editar?</h2><p>Me conte o que você está produzindo. Se já tiver referências ou um prazo em mente, inclua no briefing.</p><div class="links"><a href="https://wa.me/558187398373">WhatsApp</a><a href="mailto:editarthiago@gmail.com">E-mail</a><a href="https://www.instagram.com/thiagoalveszx">Instagram</a></div></div>
+      <form id="briefing" action="https://wa.me/558187398373" method="get" aria-labelledby="briefing-title">
+        <div class="briefing-header">
+          <h3 id="briefing-title">Briefing do projeto</h3>
+          <p>Conte o que você precisa editar.</p>
+        </div>
+        <div class="briefing-fields">
+          <div class="briefing-field">
+            <label for="briefing-name">Seu nome</label>
+            <input id="briefing-name" name="nome" autocomplete="name" placeholder="Ex. Ana Costa" required>
+          </div>
+          <div class="briefing-field">
+            <label for="briefing-type">Tipo de projeto</label>
+            <select id="briefing-type" name="tipo" required>
+              <option value="" selected disabled>Selecione o formato</option>
+              <option>YouTube</option>
+              <option>Reels ou TikTok</option>
+              <option>Anúncio</option>
+              <option>Thumbnail ou banner</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="briefing-field briefing-field-wide">
+            <label for="briefing-message">Sobre o projeto</label>
+            <textarea id="briefing-message" name="text" placeholder="Descreva o vídeo e inclua prazo ou referências, se tiver." required></textarea>
+          </div>
+        </div>
+        <div class="briefing-footer">
+          <div class="briefing-actions">
+            <button class="button" type="submit">Abrir no WhatsApp</button>
+            <button class="button briefing-email" type="submit" formaction="mailto:editarthiago@gmail.com">Enviar por e-mail</button>
+          </div>
+          <p class="briefing-note">Revise a mensagem no WhatsApp ou no seu aplicativo de e-mail antes de enviar.</p>
+        </div>
       </form>
     </div>
   </section>
@@ -469,6 +560,11 @@ briefing.addEventListener('submit', (event) => {
   event.preventDefault();
   const fields = new FormData(briefing);
   const message = ['Olá, Thiago! Meu nome é ' + fields.get('nome').trim() + '.', 'Projeto: ' + fields.get('tipo'), fields.get('text').trim()].join('\n\n');
+  if (event.submitter?.hasAttribute('formaction')) {
+    const subject = encodeURIComponent('Briefing de edição · ' + fields.get('tipo'));
+    window.location.assign(event.submitter.formAction + '?subject=' + subject + '&body=' + encodeURIComponent(message));
+    return;
+  }
   const destination = new URL(briefing.action);
   destination.searchParams.set('text', message);
   window.location.assign(destination.href);
