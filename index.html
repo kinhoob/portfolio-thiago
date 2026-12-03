@@ -7,7 +7,7 @@
 <title>Thiago Alves — Edição & Design</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Bowlby+One&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme: dark;
@@ -183,6 +183,79 @@ a.company-card:hover .company-project { background: var(--accent); color: var(--
 a.company-project { text-decoration:none }
 a.company-project:hover { color:var(--paper); background:var(--accent) }
 .film-views { color: #f1e5de; font-size: .85rem; line-height: 1.2 }
+
+/* ===== Skin RMB azul: estetica Rock My Burger em azul + amarelo apagado + branco (so estetica, sem mudar conteudo) ===== */
+:root {
+  --paper: #0a1224;
+  --panel: #111d38;
+  --ink: #f4f6ff;
+  --muted: rgba(230,238,255,.62);
+  --accent: #2f6bff;
+  --line: rgba(122,165,255,.18);
+  --yellow: #d9bc63;
+  --inkdark: #060b18;
+  --blue-light: #5b8cff;
+  --surface2: #152342;
+}
+::selection { background: var(--yellow); color: var(--inkdark) }
+/* scanlines de editor por cima de tudo, bem sutis */
+body::before { content: ""; position: fixed; inset: 0; z-index: 4; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(47,107,255,.035) 0 1px, transparent 1px 3px) }
+h1,h2,.category-bar h3,.reel-visual { font-family: "Bowlby One",Archivo,Arial,sans-serif; font-weight: 400; letter-spacing: 0; line-height: 1.02 }
+h1,h2 { text-transform: uppercase }
+h1 span { color: var(--yellow) }
+.category-bar h3 { text-transform: uppercase; letter-spacing: .01em }
+/* eyebrows mono viram carimbo amarelo com sombra dura */
+.hero .mono,.section-head .mono { display: inline-block; background: var(--yellow); color: var(--inkdark); font: 400 .78rem/1.4 "Bowlby One",sans-serif; letter-spacing: .05em; padding: 8px 14px; border: 3px solid var(--inkdark); box-shadow: 4px 4px 0 var(--inkdark) }
+header { background: #0a1224f2; border-bottom: 3px solid var(--inkdark) }
+.mark { border-radius: 0; background: var(--yellow); color: var(--inkdark); border: 3px solid var(--inkdark); box-shadow: 3px 3px 0 var(--inkdark); font: 400 .82rem "Bowlby One",sans-serif }
+nav a:hover,.links a:hover { color: var(--yellow) }
+/* botoes RMB: cantos retos, borda grossa, sombra dura, hover que desliza */
+.button { border-radius: 0; border: 3px solid var(--white,#f4f6ff); border-color: var(--ink); background: transparent; color: var(--ink); font: 400 .82rem/1.2 "Bowlby One",sans-serif; letter-spacing: .04em; text-transform: uppercase; min-height: 0; padding: 14px 24px; box-shadow: 6px 6px 0 var(--accent); transition: transform .2s var(--ease),box-shadow .2s var(--ease),background .2s,color .2s,border-color .2s }
+.button:hover { transform: translate(-2px,-2px); box-shadow: 9px 9px 0 var(--accent); background: rgba(47,107,255,.12); color: var(--ink); border-color: var(--ink) }
+.button.primary,.primary { background: var(--accent); color: #f4f6ff; border-color: var(--inkdark); box-shadow: 6px 6px 0 var(--yellow) }
+.button.primary:hover,.primary:hover { background: var(--blue-light); color: #f4f6ff; border-color: var(--inkdark); box-shadow: 9px 9px 0 var(--yellow) }
+/* moldura da foto estilo RMB */
+.portrait { border-radius: 0; background: var(--panel); border: 3px solid var(--ink); box-shadow: 12px 12px 0 var(--accent) }
+.portrait img { border-radius: 0 }
+.portrait figcaption { color: var(--muted) }
+.work { background: linear-gradient(180deg,#0d1730 0,#0a1224 26rem) }
+.work,.services,.clients { border-top: 3px solid var(--inkdark) }
+/* cards: cantos retos, borda grossa, sombra dura azul, hover que desliza */
+.film-card { border-radius: 0; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--accent); transition: transform .2s var(--ease),box-shadow .2s var(--ease) }
+.film-card:hover,.film-card:focus-visible { transform: translate(-3px,-3px); box-shadow: 10px 10px 0 var(--accent); border-color: var(--ink) }
+.instagram,.tiktok { border-radius: 0 }
+.project,.services-grid article,.voices article,.creator-card,.company-card { border-radius: 0; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--accent); background: var(--panel) }
+.creator-card,.company-card { transition: transform .2s var(--ease),box-shadow .2s var(--ease),background .2s,border-color .2s }
+.creator-card:hover,.company-card:hover { transform: translate(-3px,-3px); box-shadow: 10px 10px 0 var(--accent); border-color: var(--ink); background: var(--surface2) }
+.company-card:hover:not([href]) { transform: none; box-shadow: 6px 6px 0 var(--accent); background: var(--panel) }
+.media span { border-radius: 0; background: #060b18df; border: 2px solid var(--ink); font-family: "IBM Plex Mono",monospace; font-size: .75rem; text-transform: uppercase }
+.creator-avatar { border: 3px solid var(--accent); background: var(--surface2) }
+.creator-count { color: var(--yellow) }
+.company-logo { border-radius: 0 }
+.company-project { border-radius: 0; border: 2px solid var(--accent); color: var(--blue-light); font: 400 .68rem/1 "Bowlby One",sans-serif; letter-spacing: .05em; text-transform: uppercase; padding: 8px 12px }
+a.company-card:hover .company-project,a.company-project:hover { background: var(--accent); color: #f4f6ff; box-shadow: 3px 3px 0 var(--inkdark) }
+.company-project:disabled { color: var(--muted); border-color: var(--line) }
+/* play mark e cta dos reels */
+.play-mark { border: 3px solid var(--ink); background: var(--accent); color: #f4f6ff; box-shadow: 4px 4px 0 var(--yellow) }
+.film-card:hover .play-mark,.film-card:focus-visible .play-mark { background: var(--yellow); color: var(--inkdark); border-color: var(--inkdark); box-shadow: 6px 6px 0 var(--inkdark); transform: translate(-50%,-50%) scale(1.1) }
+.reel-cta { border-radius: 0; border: 2px solid var(--ink); background: #060b18cc; font: 400 .68rem/1.3 "Bowlby One",sans-serif; letter-spacing: .05em; text-transform: uppercase; padding: 8px 12px }
+.film-card:hover .reel-cta,.film-card:focus-visible .reel-cta { background: var(--yellow); border-color: var(--inkdark); color: var(--inkdark) }
+.film-views { color: rgba(230,238,255,.75) }
+.rail-controls button { border-radius: 0; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); font-family: "Bowlby One",sans-serif }
+.rail-controls button:hover { background: var(--accent); color: #f4f6ff; border-color: var(--inkdark); box-shadow: 3px 3px 0 var(--yellow) }
+/* contato: faixa amarela RMB */
+.contact { background: var(--yellow); color: var(--inkdark); border-top: 3px solid var(--inkdark) }
+.contact .links a:hover { color: #6b4e12; text-decoration: underline }
+input,select,textarea { background: #fffdf4; border: 3px solid var(--inkdark); border-radius: 0; color: #101a30 }
+input:focus,select:focus,textarea:focus { outline: 3px solid var(--accent); outline-offset: 2px }
+.contact form .button { background: var(--inkdark); color: #f4f6ff; border-color: var(--inkdark); border-radius: 0; box-shadow: 5px 5px 0 #fffdf4 }
+.contact form .button:hover { background: #1a2a4d; color: #f4f6ff; box-shadow: 8px 8px 0 #fffdf4 }
+.contact :focus-visible { outline-color: var(--inkdark) }
+footer { border-top: 3px solid var(--inkdark) }
+dialog { border-radius: 0; border: 3px solid var(--ink); box-shadow: 12px 12px 0 var(--accent); background: var(--panel) }
+dialog::backdrop { background: #060b18db }
+/* barra de progresso do scroll em amarelo */
+header::after { background: var(--yellow)!important }
 </style>
 </head>
 <body>
