@@ -500,6 +500,53 @@ header::after { background: var(--yellow)!important }
     to { opacity: 0; visibility: hidden }
   }
 }
+@property --intro-percent {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .play-intro {
+    --intro-fill-time: 2s;
+    --intro-clap-lead: .22s;
+    --intro-reveal-at: 3.15s;
+  }
+  .play-intro .site-intro {
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: clamp(20px,5vw,42px);
+    animation: intro-exit .42s calc(var(--intro-reveal-at) - .27s) var(--ease) forwards;
+  }
+  .intro-lockup { display: grid; grid-template-columns: 1fr; justify-items: center }
+  .intro-loading { width: min(72vw,360px); display: grid; grid-template-columns: 1fr 5ch; gap: 12px; align-items: center }
+  .intro-track { display: grid; height: 16px; padding: 2px; border: 2px solid var(--ink); background: var(--panel); box-shadow: 4px 4px 0 var(--accent) }
+  .intro-fill { background: var(--yellow); transform-origin: left; animation: intro-fill var(--intro-fill-time) linear both }
+  .intro-percent {
+    color: var(--ink);
+    font: 500 .875rem/1.2 "IBM Plex Mono", monospace;
+    text-align: right;
+    counter-reset: intro-progress var(--intro-percent);
+    animation: intro-percent var(--intro-fill-time) linear both;
+  }
+  .intro-percent::after { content: counter(intro-progress) "%" }
+  .intro-hinge { animation: intro-take .44s calc(var(--intro-fill-time) - var(--intro-clap-lead)) both }
+  .intro-clapper { animation: arrive .6s var(--ease) both }
+  .intro-slate { animation: intro-impact .32s var(--intro-fill-time) var(--ease) both }
+  .intro-name { animation: intro-name .55s var(--intro-fill-time) var(--ease) both }
+  .play-intro .hero .mono,.play-intro .portrait { animation-delay: var(--intro-reveal-at) }
+  .play-intro .hero h1 { animation-delay: calc(var(--intro-reveal-at) + .06s) }
+  .play-intro .hero p { animation-delay: calc(var(--intro-reveal-at) + .13s) }
+  .play-intro .hero .actions { animation-delay: calc(var(--intro-reveal-at) + .2s) }
+  @keyframes intro-fill { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+  @keyframes intro-percent { from { --intro-percent: 0 } to { --intro-percent: 100 } }
+  @keyframes intro-take {
+    0% { transform: rotate(-27deg); animation-timing-function: ease-in }
+    50% { transform: rotate(0deg); animation-timing-function: ease-out }
+    73% { transform: rotate(-5deg) }
+    100% { transform: rotate(0deg) }
+  }
+  @keyframes intro-impact { 0% { transform: translateY(0) } 28% { transform: translateY(3px) } 100% { transform: translateY(0) } }
+}
 </style>
 <script>
 try {
@@ -522,6 +569,10 @@ try {
       <span class="intro-slate"><span></span><span></span></span>
     </span>
     <span class="intro-name">Thiago <strong>Alves.</strong></span>
+  </div>
+  <div class="intro-loading">
+    <div class="intro-track"><span class="intro-fill"></span></div>
+    <span class="intro-percent"></span>
   </div>
 </div>
 <header id="topo">
