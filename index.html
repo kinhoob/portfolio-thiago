@@ -547,6 +547,34 @@ header::after { background: var(--yellow)!important }
   }
   @keyframes intro-impact { 0% { transform: translateY(0) } 28% { transform: translateY(3px) } 100% { transform: translateY(0) } }
 }
+/* Sobre */
+.about-manifesto { background: var(--panel); border-top: 3px solid var(--inkdark) }
+.manifesto-inner { display: grid; justify-items: center; gap: clamp(15px,3vw,30px) }
+.manifesto-inner h2.mono { background: var(--yellow); color: var(--inkdark); border: 3px solid var(--inkdark); box-shadow: 4px 4px 0 var(--inkdark); padding: 7px 17px; font: 400 .85rem/1.35 "Bowlby One",sans-serif; letter-spacing: .05em }
+.manifesto-portrait { width: clamp(84px,13vw,112px); height: auto; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--ink); box-shadow: 4px 5px 0 var(--accent); object-position: center 34% }
+.manifesto-text { max-width: 30ch; text-align: center; font: 700 clamp(1.55rem,4.5vw,3.9rem)/1.15 "Space Grotesk",Archivo,sans-serif; letter-spacing: -.045em }
+.manifesto-word { display: inline-block }
+@media (max-width: 420px) {
+  .bar nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100% }
+  .bar nav .button { width: 100% }
+  html { scroll-padding-top: 154px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .play-intro { --intro-exit-at: 2.74s; --intro-reveal-at: 3.47s }
+  .play-intro .site-intro { animation: intro-curtain .84s var(--intro-exit-at) cubic-bezier(.76,0,.24,1) both }
+  .intro-name { animation: intro-name .5s var(--intro-fill-time) var(--ease) both, intro-name-exit .55s 2.58s cubic-bezier(.76,0,.24,1) forwards }
+  .play-intro header { animation: intro-header .68s var(--intro-reveal-at) var(--ease) both }
+  .play-intro .hero h1 { animation: intro-title .82s calc(var(--intro-reveal-at) + .06s) var(--ease) both }
+  .play-intro .hero .portrait { animation: intro-portrait .9s calc(var(--intro-reveal-at) + .12s) var(--ease) both }
+  @keyframes intro-curtain {
+    from { clip-path: inset(0 0 0 0); visibility: visible }
+    to { clip-path: inset(0 0 100% 0); visibility: hidden }
+  }
+  @keyframes intro-name-exit { to { transform: translateY(-46px); opacity: 0 } }
+  @keyframes intro-header { from { translate: 0 -100% } to { translate: 0 0 } }
+  @keyframes intro-title { from { clip-path: inset(100% 0 0 0); transform: translateY(26px) } to { clip-path: inset(0); transform: translateY(0) } }
+  @keyframes intro-portrait { from { opacity: 0; scale: .9; rotate: -3deg } to { opacity: 1; scale: 1; rotate: 0deg } }
+}
 </style>
 <script>
 try {
@@ -578,7 +606,7 @@ try {
 <header id="topo">
   <div class="wrap bar">
     <a class="brand" href="#topo">Thiago Alves</a>
-    <nav aria-label="Navegação principal"><a class="button" href="#projetos">Projetos</a><a class="button" href="#perfis">Criadores</a><a class="button" href="#empresas">Empresas</a></nav>
+    <nav aria-label="Navegação principal"><a class="button" href="#sobre">Sobre</a><a class="button" href="#projetos">Projetos</a><a class="button" href="#perfis">Criadores</a><a class="button" href="#empresas">Empresas</a></nav>
     <button type="button" class="button theme-toggle" aria-label="Ativar modo claro" title="Ativar modo claro">
       <svg viewBox="0 0 32 32" class="theme-icon" aria-hidden="true" focusable="false">
         <g class="bulb-lit">
@@ -605,6 +633,13 @@ try {
       <div class="actions"><a class="button primary" href="#projetos">Ver trabalhos</a><a class="button" href="#contato">Conversar sobre um projeto</a></div>
     </div>
     <figure class="portrait"><img src="assets/img/perfilthiago.jpeg" alt="Retrato de Thiago Alves" fetchpriority="high"><figcaption class="mono">Thiago Alves · Edição &amp; Design</figcaption></figure>
+  </section>
+  <section class="about-manifesto" id="sobre" aria-labelledby="sobre-titulo">
+    <div class="wrap manifesto-inner">
+      <h2 class="mono" id="sobre-titulo">Sobre</h2>
+      <img class="manifesto-portrait" src="assets/img/perfilthiago.jpeg" alt="" width="112" height="112" loading="lazy">
+      <p class="manifesto-text">Sou Thiago Alves, editor de vídeo. Trabalho com criadores, marcas e produtoras para encontrar o ritmo de cada história, dos cortes para Reels aos vídeos de YouTube e TV.</p>
+    </div>
   </section>
   <section class="work" id="projetos">
   <div class="wrap">
@@ -720,6 +755,36 @@ try {
   <div class="dialog-body"></div>
 </dialog>
 <script>
+
+const manifesto = document.querySelector('.manifesto-text');
+const manifestoMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if (!manifestoMotion.matches) {
+  const words = manifesto.textContent.trim().split(/\s+/).map(text => {
+    const word = document.createElement('span');
+    word.className = 'manifesto-word';
+    word.textContent = text;
+    return word;
+  });
+  manifesto.replaceChildren(...words.flatMap((word, index) => index ? [' ', word] : [word]));
+  let frame = 0;
+  function renderManifesto() {
+    frame = 0;
+    const bounds = manifesto.getBoundingClientRect();
+    const progress = (innerHeight * .92 - bounds.top) / (innerHeight * .44 + bounds.height * .65);
+    words.forEach((word, index) => {
+      const local = Math.min(1, Math.max(0, progress * (words.length + 3) - index));
+      word.style.opacity = manifestoMotion.matches ? 1 : .24 + local * .76;
+    });
+  }
+  function requestManifestoRender() {
+    if (!frame) frame = requestAnimationFrame(renderManifesto);
+  }
+  window.addEventListener('scroll', requestManifestoRender, { passive: true });
+  window.addEventListener('resize', requestManifestoRender);
+  manifestoMotion.addEventListener('change', requestManifestoRender);
+  renderManifesto();
+}
+
 
 const backToTop = document.querySelector('.back-to-top');
 function updateBackToTop() {
